@@ -1,0 +1,84 @@
+{
+  "brand": "OAAP Admissions Advisor",
+  "networks": [
+    {
+      "name": "advisor",
+      "front_man": "advisor",
+      "hocon": "./advisor.network.json",
+      "description": "A student's own admissions advisor: it keeps an anonymous academic profile in the browser, asks each university's admissions agent with only the student's scores, and groups the options into safe, match and reach.",
+      "tags": [
+        "agentified-website",
+        "oaap",
+        "education"
+      ],
+      "sample_queries": [
+        "My high school is 92%, GAT 78, SAAT 81 and IELTS 6. I like computing. Where can I apply?",
+        "ثانويتي 88٪ وقدراتي 75 وتحصيلي 80، وأحب البرمجة. ما الجامعات المناسبة لي؟",
+        "Convert 92 out of 100 to a 4-point GPA.",
+        "Which universities can you ask, and in which countries?",
+        "Can you submit my application to all of them?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://maalasmari-beep.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls the university admissions networks in allowed_peers after the visitor agrees, with only an anonymous academic profile."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "advisor",
+    "front_man": "advisor",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f5f7a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "advisor",
+        "front_man": "advisor",
+        "aliases": [
+          "advisor",
+          "advisor"
+        ],
+        "url": "advisor"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_student_profile",
+      "save_student_profile",
+      "convert_grade",
+      "group_options",
+      "list_universities"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "advisor",
+      "front_man": "advisor",
+      "aliases": [
+        "advisor",
+        "advisor"
+      ],
+      "url": "advisor"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

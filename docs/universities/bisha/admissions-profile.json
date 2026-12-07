@@ -1,0 +1,180 @@
+{
+  "oaap_version": "0.1",
+  "status": "demo",
+  "institution": {
+    "name": {
+      "en": "University of Bisha (demo profile)",
+      "ar": "جامعة بيشة (ملف تجريبي)"
+    },
+    "country": "SA",
+    "city": "Bisha",
+    "website": "https://www.ub.edu.sa",
+    "admissions_url": "https://www.ub.edu.sa",
+    "languages_of_instruction": [
+      "ar",
+      "en"
+    ]
+  },
+  "admission_cycle": {
+    "label": "2027 academic year",
+    "deadlines": [
+      {
+        "applicant_type": "domestic",
+        "opens": "2027-06-15",
+        "closes": "2027-07-05",
+        "note": "Placeholder dates for the demo"
+      },
+      {
+        "applicant_type": "international",
+        "opens": "2027-01-15",
+        "closes": "2027-04-30",
+        "note": "Placeholder dates for the demo"
+      }
+    ]
+  },
+  "grading_systems_accepted": [
+    {
+      "system": "percentage",
+      "scale_max": 100
+    }
+  ],
+  "weighted_score_formulas": [
+    {
+      "id": "sa_science",
+      "label": "Weighted percentage, science track",
+      "components": [
+        {
+          "test": "high_school",
+          "weight": 0.3,
+          "scale_max": 100
+        },
+        {
+          "test": "gat",
+          "weight": 0.3,
+          "scale_max": 100
+        },
+        {
+          "test": "saat",
+          "weight": 0.4,
+          "scale_max": 100
+        }
+      ]
+    },
+    {
+      "id": "sa_general",
+      "label": "Weighted percentage, general",
+      "components": [
+        {
+          "test": "high_school",
+          "weight": 0.5,
+          "scale_max": 100
+        },
+        {
+          "test": "gat",
+          "weight": 0.5,
+          "scale_max": 100
+        }
+      ]
+    }
+  ],
+  "programs": [
+    {
+      "id": "bsc-cs",
+      "name": {
+        "en": "BSc Computer Science",
+        "ar": "بكالوريوس علوم الحاسب"
+      },
+      "level": "bachelor",
+      "field": "06 ICT",
+      "duration_years": 4,
+      "language": "en",
+      "requirements": {
+        "weighted_formula": "sa_science",
+        "min_weighted_score": 80,
+        "required_subjects": [
+          "mathematics"
+        ],
+        "language_tests": [
+          {
+            "test": "IELTS",
+            "min_score": 5
+          },
+          {
+            "test": "STEP",
+            "min_score": 67
+          }
+        ]
+      },
+      "tuition": [
+        {
+          "applicant_type": "domestic",
+          "amount": 0,
+          "currency": "SAR",
+          "per": "year"
+        }
+      ]
+    },
+    {
+      "id": "bsc-business",
+      "name": {
+        "en": "BSc Business Administration",
+        "ar": "بكالوريوس إدارة الأعمال"
+      },
+      "level": "bachelor",
+      "field": "04 Business",
+      "duration_years": 4,
+      "language": "ar",
+      "requirements": {
+        "weighted_formula": "sa_general",
+        "min_weighted_score": 70
+      },
+      "tuition": [
+        {
+          "applicant_type": "domestic",
+          "amount": 0,
+          "currency": "SAR",
+          "per": "year"
+        }
+      ]
+    },
+    {
+      "id": "dip-cs",
+      "name": {
+        "en": "Diploma in Computer Science (Applied College)",
+        "ar": "دبلوم الحاسب - الكلية التطبيقية"
+      },
+      "level": "diploma",
+      "field": "06 ICT",
+      "duration_years": 2,
+      "language": "ar",
+      "requirements": {
+        "min_grade": {
+          "system": "percentage",
+          "value": 70
+        }
+      },
+      "tuition": [
+        {
+          "applicant_type": "domestic",
+          "amount": 0,
+          "currency": "SAR",
+          "per": "year"
+        }
+      ]
+    }
+  ],
+  "scholarships": [
+    {
+      "name": "International merit scholarship (demo)",
+      "eligibility": "International applicants above the program minimum",
+      "coverage": "Tuition and housing"
+    }
+  ],
+  "source": {
+    "urls": [
+      "https://www.ub.edu.sa"
+    ],
+    "last_verified": "2026-12-08",
+    "publisher": "OAAP demo network - all values are placeholders"
+  }
+}

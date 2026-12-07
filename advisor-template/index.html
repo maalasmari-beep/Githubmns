@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مستشار القبول الجامعي · OAAP Admissions Advisor</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <p class="crumb"><a href="../">OAAP demo network</a></p>
+    <h1>مستشار القبول الجامعي</h1>
+    <p class="meta" lang="en" dir="ltr">OAAP Admissions Advisor — your own agent asks each university's admissions agent, with only your scores.</p>
+    <p class="badge">نسخة تجريبية: بيانات الجامعات توضيحية وليست شروط قبول حقيقية · Demo: university data is illustrative.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="how-heading">
+      <h2 id="how-heading">كيف يعمل؟ · How it works</h2>
+      <ol>
+        <li>تحفظ درجاتك هنا في متصفحك فقط، بدون اسم أو هوية.</li>
+        <li>يسأل مساعدك وكيل القبول في كل جامعة بعد موافقتك، وكل جامعة تحسب أهليتك بصيغتها الرسمية.</li>
+        <li>يرتّب لك الخيارات: آمنة، متوسطة، طموحة، مع المواعيد والمصدر.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="profile-heading">
+      <h2 id="profile-heading">ملفك الأكاديمي · Your academic profile</h2>
+      <form id="profile-form">
+        <label>نوع المتقدم · Applicant type
+          <select name="applicant_type"><option value="">—</option><option value="domestic">Domestic · محلي</option><option value="international">International · دولي</option></select>
+        </label>
+        <label>بلدك (رمز) · Home country <input name="home_country" maxlength="2" placeholder="SA" dir="ltr"></label>
+        <label>المرحلة · Level
+          <select name="level"><option value="">—</option><option value="diploma">Diploma · دبلوم</option><option value="bachelor">Bachelor · بكالوريوس</option></select>
+        </label>
+        <label>الثانوية ٪ · High school % <input name="high_school" type="number" min="0" max="100" step="0.01" dir="ltr"></label>
+        <label>القدرات · GAT <input name="gat" type="number" min="0" max="100" step="0.01" dir="ltr"></label>
+        <label>التحصيلي · SAAT <input name="saat" type="number" min="0" max="100" step="0.01" dir="ltr"></label>
+        <label>المعدل · GPA <input name="gpa" type="number" min="0" max="10" step="0.01" dir="ltr"></label>
+        <label>من · out of <select name="gpa_scale"><option>4</option><option>5</option><option>10</option></select></label>
+        <label>IELTS <input name="IELTS" type="number" min="0" max="9" step="0.5" dir="ltr"></label>
+        <label>TOEFL iBT <input name="TOEFL_iBT" type="number" min="0" max="120" dir="ltr"></label>
+        <label>STEP <input name="STEP" type="number" min="0" max="100" dir="ltr"></label>
+        <label class="wide">اهتماماتك · Interests <input name="interests" placeholder="computing, design" dir="ltr"></label>
+        <fieldset class="wide"><legend>الدول المفضلة · Preferred countries</legend><span id="country-boxes"></span></fieldset>
+        <button type="submit">حفظ · Save</button>
+        <button type="button" id="profile-clear" class="secondary">حذف · Delete</button>
+      </form>
+      <p id="profile-status" role="status"></p>
+    </section>
+
+    <section aria-labelledby="unis-heading">
+      <h2 id="unis-heading">الجامعات المتصلة · Connected universities</h2>
+      <ul id="universities" dir="ltr"></ul>
+    </section>
+
+    <section aria-labelledby="convert-heading">
+      <h2 id="convert-heading">تحويل المعدل · Grade converter</h2>
+      <form id="convert-form" dir="ltr">
+        <label>Grade <input name="value" type="number" step="0.01" value="92"></label>
+        <label>out of <input name="from" type="number" step="0.01" value="100"></label>
+        <label>to scale <input name="to" type="number" step="0.01" value="4"></label>
+        <button type="submit">Convert</button>
+      </form>
+      <p id="convert-result" role="status" dir="ltr"></p>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">اسأل مستشارك · Ask your advisor</h2>
+      <p>اكتب درجاتك واهتماماتك، وسيسأل الجامعات ويرتّب لك الخيارات. Write your scores and interests; it asks the universities and ranks your options.</p>
+      <p class="assistant-note">Your messages go to the LLM provider you choose below. Universities receive only your scores, after you allow each one. لا تكتب اسمك أو رقم هويتك.</p>
+      <p id="assistant-status" role="status" dir="ltr">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app" dir="ltr">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" dir="ltr">
+    <p>OAAP open admissions demo · Open Admissions Agent Profile 0.1 (<a href="https://doi.org/10.5281/zenodo.24955732">doi:10.5281/zenodo.24955732</a>) · Dr. Manswr Alasmari, University of Bisha.</p>
+  </footer>
+</body>
+</html>

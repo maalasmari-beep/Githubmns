@@ -1,0 +1,401 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/oaap/0.1/admissions-profile.schema.json",
+  "title": "Open Admissions Agent Profile (OAAP) 0.1",
+  "description": "Public, machine-readable admissions data that any university publishes next to its agent network, so student agents anywhere can discover and compare programs. Data-only; no personal data.",
+  "type": "object",
+  "required": [
+    "oaap_version",
+    "institution",
+    "admission_cycle",
+    "programs",
+    "source"
+  ],
+  "properties": {
+    "oaap_version": {
+      "const": "0.1"
+    },
+    "status": {
+      "enum": [
+        "official",
+        "demo"
+      ],
+      "description": "'official' only when published by the institution itself. Third-party samples MUST use 'demo'."
+    },
+    "institution": {
+      "type": "object",
+      "required": [
+        "name",
+        "country",
+        "website"
+      ],
+      "properties": {
+        "name": {
+          "type": "object",
+          "description": "Localized names keyed by BCP-47 tag",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "required": [
+            "en"
+          ]
+        },
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$",
+          "description": "ISO 3166-1 alpha-2"
+        },
+        "city": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string",
+          "format": "uri"
+        },
+        "admissions_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "languages_of_instruction": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "admission_cycle": {
+      "type": "object",
+      "required": [
+        "label",
+        "deadlines"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "examples": [
+            "2027 Fall"
+          ]
+        },
+        "deadlines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "applicant_type",
+              "opens",
+              "closes"
+            ],
+            "properties": {
+              "applicant_type": {
+                "enum": [
+                  "domestic",
+                  "international",
+                  "all"
+                ]
+              },
+              "opens": {
+                "type": "string",
+                "format": "date"
+              },
+              "closes": {
+                "type": "string",
+                "format": "date"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "grading_systems_accepted": {
+      "type": "array",
+      "description": "How this institution reads school results, so student agents can convert grades.",
+      "items": {
+        "type": "object",
+        "required": [
+          "system",
+          "scale_max"
+        ],
+        "properties": {
+          "system": {
+            "type": "string",
+            "examples": [
+              "percentage",
+              "gpa",
+              "ib",
+              "a_level"
+            ]
+          },
+          "scale_max": {
+            "type": "number"
+          },
+          "conversion_note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "weighted_score_formulas": {
+      "type": "array",
+      "description": "Composite admission scores (e.g. Saudi weighted percentage of high school + GAT + SAAT). Weights sum to 1.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "components"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "components": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "test",
+                "weight",
+                "scale_max"
+              ],
+              "properties": {
+                "test": {
+                  "type": "string",
+                  "examples": [
+                    "high_school",
+                    "gat",
+                    "saat",
+                    "sat",
+                    "act"
+                  ]
+                },
+                "weight": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "scale_max": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "programs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "level",
+          "field",
+          "requirements"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "required": [
+              "en"
+            ]
+          },
+          "level": {
+            "enum": [
+              "diploma",
+              "bachelor",
+              "master",
+              "doctorate"
+            ]
+          },
+          "field": {
+            "type": "string",
+            "description": "ISCED-F 2013 broad field code or label",
+            "examples": [
+              "06 ICT"
+            ]
+          },
+          "duration_years": {
+            "type": "number"
+          },
+          "language": {
+            "type": "string"
+          },
+          "seats": {
+            "type": "integer"
+          },
+          "requirements": {
+            "type": "object",
+            "properties": {
+              "weighted_formula": {
+                "type": "string",
+                "description": "Refers to weighted_score_formulas[].id"
+              },
+              "min_weighted_score": {
+                "type": "number"
+              },
+              "min_grade": {
+                "type": "object",
+                "properties": {
+                  "system": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "scale_max": {
+                    "type": "number",
+                    "description": "Maximum of the grading scale, e.g. 4 for GPA/4. Defaults to 100 for percentage and 4 for gpa."
+                  }
+                },
+                "required": [
+                  "system",
+                  "value"
+                ]
+              },
+              "required_subjects": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "language_tests": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "test",
+                    "min_score"
+                  ],
+                  "properties": {
+                    "test": {
+                      "type": "string",
+                      "examples": [
+                        "IELTS",
+                        "TOEFL_iBT",
+                        "STEP"
+                      ]
+                    },
+                    "min_score": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "other": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "tuition": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "applicant_type",
+                "amount",
+                "currency",
+                "per"
+              ],
+              "properties": {
+                "applicant_type": {
+                  "enum": [
+                    "domestic",
+                    "international",
+                    "all"
+                  ]
+                },
+                "amount": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "currency": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{3}$"
+                },
+                "per": {
+                  "enum": [
+                    "year",
+                    "semester",
+                    "credit",
+                    "program"
+                  ]
+                }
+              }
+            }
+          },
+          "program_url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "scholarships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "eligibility"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "eligibility": {
+            "type": "string"
+          },
+          "coverage": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "urls",
+        "last_verified"
+      ],
+      "description": "Provenance. Student agents MUST show this and tell users to confirm with the institution.",
+      "properties": {
+        "urls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "minItems": 1
+        },
+        "last_verified": {
+          "type": "string",
+          "format": "date"
+        },
+        "publisher": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

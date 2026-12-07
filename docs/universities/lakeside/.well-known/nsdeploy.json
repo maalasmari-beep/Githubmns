@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "admissions",
+      "front_man": "admissions_desk",
+      "aliases": [
+        "admissions",
+        "admissions_desk"
+      ],
+      "url": "admissions"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

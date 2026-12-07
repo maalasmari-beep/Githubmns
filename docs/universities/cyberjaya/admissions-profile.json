@@ -1,0 +1,170 @@
+{
+  "oaap_version": "0.1",
+  "status": "demo",
+  "institution": {
+    "name": {
+      "en": "Cyberjaya Demo University",
+      "ar": "جامعة سايبرجايا التجريبية"
+    },
+    "country": "MY",
+    "city": "Cyberjaya",
+    "website": "https://example.org/cyberjaya-demo",
+    "languages_of_instruction": [
+      "en"
+    ]
+  },
+  "admission_cycle": {
+    "label": "September 2027 intake",
+    "deadlines": [
+      {
+        "applicant_type": "international",
+        "opens": "2026-11-01",
+        "closes": "2027-03-31"
+      },
+      {
+        "applicant_type": "domestic",
+        "opens": "2027-02-01",
+        "closes": "2027-06-30"
+      }
+    ]
+  },
+  "grading_systems_accepted": [
+    {
+      "system": "gpa",
+      "scale_max": 4,
+      "conversion_note": "Percentages are converted linearly to a 4-point scale for this demo."
+    },
+    {
+      "system": "percentage",
+      "scale_max": 100
+    }
+  ],
+  "programs": [
+    {
+      "id": "bsc-cs",
+      "name": {
+        "en": "BSc (Hons) Computer Science",
+        "ar": "بكالوريوس علوم الحاسب"
+      },
+      "level": "bachelor",
+      "field": "06 ICT",
+      "duration_years": 3,
+      "language": "en",
+      "requirements": {
+        "min_grade": {
+          "system": "gpa",
+          "value": 3,
+          "scale_max": 4
+        },
+        "language_tests": [
+          {
+            "test": "IELTS",
+            "min_score": 5.5
+          },
+          {
+            "test": "TOEFL_iBT",
+            "min_score": 46
+          }
+        ]
+      },
+      "tuition": [
+        {
+          "applicant_type": "international",
+          "amount": 38000,
+          "currency": "MYR",
+          "per": "year"
+        },
+        {
+          "applicant_type": "domestic",
+          "amount": 26000,
+          "currency": "MYR",
+          "per": "year"
+        }
+      ]
+    },
+    {
+      "id": "bsc-multimedia",
+      "name": {
+        "en": "BSc (Hons) Creative Multimedia",
+        "ar": "بكالوريوس الوسائط المتعددة الإبداعية"
+      },
+      "level": "bachelor",
+      "field": "02 Arts",
+      "duration_years": 3,
+      "language": "en",
+      "requirements": {
+        "min_grade": {
+          "system": "gpa",
+          "value": 2.75,
+          "scale_max": 4
+        },
+        "language_tests": [
+          {
+            "test": "IELTS",
+            "min_score": 5
+          },
+          {
+            "test": "TOEFL_iBT",
+            "min_score": 40
+          }
+        ],
+        "other": [
+          "Portfolio review"
+        ]
+      },
+      "tuition": [
+        {
+          "applicant_type": "international",
+          "amount": 36000,
+          "currency": "MYR",
+          "per": "year"
+        }
+      ]
+    },
+    {
+      "id": "dip-it",
+      "name": {
+        "en": "Diploma in Information Technology",
+        "ar": "دبلوم تقنية المعلومات"
+      },
+      "level": "diploma",
+      "field": "06 ICT",
+      "duration_years": 2,
+      "language": "en",
+      "requirements": {
+        "min_grade": {
+          "system": "percentage",
+          "value": 60
+        },
+        "language_tests": [
+          {
+            "test": "IELTS",
+            "min_score": 4.5
+          }
+        ]
+      },
+      "tuition": [
+        {
+          "applicant_type": "international",
+          "amount": 22000,
+          "currency": "MYR",
+          "per": "year"
+        }
+      ]
+    }
+  ],
+  "scholarships": [
+    {
+      "name": "ASEAN and Gulf merit award (demo)",
+      "eligibility": "International applicants with GPA 3.5 or above",
+      "coverage": "30% tuition"
+    }
+  ],
+  "source": {
+    "urls": [
+      "https://example.org/cyberjaya-demo"
+    ],
+    "last_verified": "2026-12-08",
+    "publisher": "OAAP demo network - all values are placeholders"
+  }
+}

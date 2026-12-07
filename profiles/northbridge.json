@@ -1,0 +1,156 @@
+{
+  "oaap_version": "0.1",
+  "status": "demo",
+  "institution": {
+    "name": {
+      "en": "Northbridge Demo University",
+      "ar": "جامعة نورثبريدج التجريبية"
+    },
+    "country": "GB",
+    "city": "Northbridge",
+    "website": "https://example.org/northbridge-demo",
+    "languages_of_instruction": [
+      "en"
+    ]
+  },
+  "admission_cycle": {
+    "label": "Autumn 2027 entry",
+    "deadlines": [
+      {
+        "applicant_type": "all",
+        "opens": "2026-09-01",
+        "closes": "2027-01-29",
+        "note": "Equal-consideration deadline in this demo"
+      }
+    ]
+  },
+  "grading_systems_accepted": [
+    {
+      "system": "percentage",
+      "scale_max": 100,
+      "conversion_note": "National secondary certificates read as percentages in this demo."
+    }
+  ],
+  "programs": [
+    {
+      "id": "bsc-cs",
+      "name": {
+        "en": "BSc Computer Science"
+      },
+      "level": "bachelor",
+      "field": "06 ICT",
+      "duration_years": 3,
+      "language": "en",
+      "requirements": {
+        "min_grade": {
+          "system": "percentage",
+          "value": 85
+        },
+        "required_subjects": [
+          "mathematics"
+        ],
+        "language_tests": [
+          {
+            "test": "IELTS",
+            "min_score": 6.5
+          },
+          {
+            "test": "TOEFL_iBT",
+            "min_score": 90
+          }
+        ]
+      },
+      "tuition": [
+        {
+          "applicant_type": "international",
+          "amount": 24500,
+          "currency": "GBP",
+          "per": "year"
+        },
+        {
+          "applicant_type": "domestic",
+          "amount": 9535,
+          "currency": "GBP",
+          "per": "year"
+        }
+      ]
+    },
+    {
+      "id": "bsc-ai",
+      "name": {
+        "en": "BSc Artificial Intelligence"
+      },
+      "level": "bachelor",
+      "field": "06 ICT",
+      "duration_years": 3,
+      "language": "en",
+      "requirements": {
+        "min_grade": {
+          "system": "percentage",
+          "value": 90
+        },
+        "required_subjects": [
+          "mathematics"
+        ],
+        "language_tests": [
+          {
+            "test": "IELTS",
+            "min_score": 6.5
+          }
+        ]
+      },
+      "tuition": [
+        {
+          "applicant_type": "international",
+          "amount": 26000,
+          "currency": "GBP",
+          "per": "year"
+        }
+      ]
+    },
+    {
+      "id": "found-it",
+      "name": {
+        "en": "International Foundation Year in Computing"
+      },
+      "level": "diploma",
+      "field": "06 ICT",
+      "duration_years": 1,
+      "language": "en",
+      "requirements": {
+        "min_grade": {
+          "system": "percentage",
+          "value": 70
+        },
+        "language_tests": [
+          {
+            "test": "IELTS",
+            "min_score": 5.5
+          }
+        ]
+      },
+      "tuition": [
+        {
+          "applicant_type": "international",
+          "amount": 17500,
+          "currency": "GBP",
+          "per": "program"
+        }
+      ]
+    }
+  ],
+  "scholarships": [
+    {
+      "name": "Global Futures scholarship (demo)",
+      "eligibility": "International applicants holding an offer",
+      "coverage": "GBP 3,000 off first-year tuition"
+    }
+  ],
+  "source": {
+    "urls": [
+      "https://example.org/northbridge-demo"
+    ],
+    "last_verified": "2026-12-08",
+    "publisher": "OAAP demo network - all values are placeholders"
+  }
+}

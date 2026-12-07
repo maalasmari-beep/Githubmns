@@ -1,0 +1,79 @@
+{
+  "brand": "University of Bisha (demo profile) Admissions Desk",
+  "networks": [
+    {
+      "name": "admissions",
+      "front_man": "admissions_desk",
+      "hocon": "./admissions.network.json",
+      "description": "Answers questions about University of Bisha (demo profile) programs, entry requirements, deadlines and fees, and checks an applicant's scores with the institution's own formula.",
+      "tags": [
+        "agentified-website",
+        "oaap",
+        "education"
+      ],
+      "sample_queries": [
+        "Which bachelor programs do you offer in computing?",
+        "My high school is 92%, GAT 78 and SAAT 81. Which programs am I eligible for?",
+        "When does the application window close for international applicants, and what is the tuition?",
+        "Can you submit my application for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agent and page actions only. Shares its three admissions reads with every site."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "admissions",
+    "front_man": "admissions_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f6b4a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "admissions",
+        "front_man": "admissions_desk",
+        "aliases": [
+          "admissions",
+          "admissions_desk"
+        ],
+        "url": "admissions"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_programs",
+      "check_eligibility",
+      "get_deadlines_and_fees"
+    ]
+  }
+}

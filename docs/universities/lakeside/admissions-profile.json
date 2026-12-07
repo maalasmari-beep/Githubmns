@@ -1,0 +1,155 @@
+{
+  "oaap_version": "0.1",
+  "status": "demo",
+  "institution": {
+    "name": {
+      "en": "Lakeside Demo University",
+      "ar": "جامعة ليكسايد التجريبية"
+    },
+    "country": "US",
+    "city": "Lakeside",
+    "website": "https://example.org/lakeside-demo",
+    "languages_of_instruction": [
+      "en"
+    ]
+  },
+  "admission_cycle": {
+    "label": "Fall 2027",
+    "deadlines": [
+      {
+        "applicant_type": "all",
+        "opens": "2026-08-01",
+        "closes": "2027-01-15",
+        "note": "Regular decision in this demo"
+      }
+    ]
+  },
+  "grading_systems_accepted": [
+    {
+      "system": "gpa",
+      "scale_max": 4,
+      "conversion_note": "Foreign grades converted linearly to a 4.0 scale for this demo."
+    }
+  ],
+  "programs": [
+    {
+      "id": "bs-cs",
+      "name": {
+        "en": "BS Computer Science"
+      },
+      "level": "bachelor",
+      "field": "06 ICT",
+      "duration_years": 4,
+      "language": "en",
+      "requirements": {
+        "min_grade": {
+          "system": "gpa",
+          "value": 3.3,
+          "scale_max": 4
+        },
+        "language_tests": [
+          {
+            "test": "TOEFL_iBT",
+            "min_score": 80
+          },
+          {
+            "test": "IELTS",
+            "min_score": 6.5
+          }
+        ]
+      },
+      "tuition": [
+        {
+          "applicant_type": "international",
+          "amount": 39000,
+          "currency": "USD",
+          "per": "year"
+        }
+      ]
+    },
+    {
+      "id": "bs-data",
+      "name": {
+        "en": "BS Data Science"
+      },
+      "level": "bachelor",
+      "field": "05 Natural sciences, mathematics and statistics",
+      "duration_years": 4,
+      "language": "en",
+      "requirements": {
+        "min_grade": {
+          "system": "gpa",
+          "value": 3,
+          "scale_max": 4
+        },
+        "language_tests": [
+          {
+            "test": "TOEFL_iBT",
+            "min_score": 79
+          },
+          {
+            "test": "IELTS",
+            "min_score": 6.5
+          }
+        ]
+      },
+      "tuition": [
+        {
+          "applicant_type": "international",
+          "amount": 39000,
+          "currency": "USD",
+          "per": "year"
+        }
+      ]
+    },
+    {
+      "id": "aas-it",
+      "name": {
+        "en": "Associate in Applied Science, Information Technology"
+      },
+      "level": "diploma",
+      "field": "06 ICT",
+      "duration_years": 2,
+      "language": "en",
+      "requirements": {
+        "min_grade": {
+          "system": "gpa",
+          "value": 2.5,
+          "scale_max": 4
+        },
+        "language_tests": [
+          {
+            "test": "TOEFL_iBT",
+            "min_score": 61
+          },
+          {
+            "test": "IELTS",
+            "min_score": 5.5
+          }
+        ]
+      },
+      "tuition": [
+        {
+          "applicant_type": "international",
+          "amount": 14000,
+          "currency": "USD",
+          "per": "year"
+        }
+      ]
+    }
+  ],
+  "scholarships": [
+    {
+      "name": "International Merit Award (demo)",
+      "eligibility": "International applicants with GPA 3.7 or above",
+      "coverage": "USD 8,000 per year"
+    }
+  ],
+  "source": {
+    "urls": [
+      "https://example.org/lakeside-demo"
+    ],
+    "last_verified": "2026-12-08",
+    "publisher": "OAAP demo network - all values are placeholders"
+  }
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OAAP Open Admissions Demo Network</title>
+  <style>
+    body { margin: 0; font: 16px/1.6 system-ui, "Segoe UI", Tahoma, sans-serif; color: #1f2328; }
+    header { background: #0f5f7a; color: #fff; padding: 36px 24px; }
+    header h1 { margin: 0 0 6px; }
+    main { max-width: 900px; margin: 0 auto; padding: 12px 24px 48px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .card { border: 1px solid #d0d7de; border-radius: 10px; padding: 16px; }
+    .card h3 { margin: 0 0 6px; }
+    .cta { display: inline-block; background: #0f5f7a; color: #fff; padding: 10px 18px; border-radius: 8px; text-decoration: none; }
+    .note { background: #fff3cd; color: #5c4400; padding: 8px 12px; border-radius: 6px; }
+    code { background: #f6f8fa; padding: 1px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>OAAP Open Admissions Demo Network</h1>
+    <p>Universities publish their admissions data and an agent; a student's own agent asks them, with only the student's scores.</p>
+  </header>
+  <main>
+    <p class="note">Demo: university requirements, dates and fees on these sites are illustrative placeholders, not real admission rules.</p>
+    <h2>Start here</h2>
+    <p><a class="cta" href="advisor/">Open the student advisor · مستشار القبول</a></p>
+    <h2>University admissions sites</h2>
+    <div class="cards">
+      <div class="card"><h3><a href="universities/bisha/">University of Bisha (demo profile)</a></h3><p>Saudi Arabia · weighted percentage (high school, GAT, SAAT)</p></div>
+      <div class="card"><h3><a href="universities/cyberjaya/">Cyberjaya Demo University</a></h3><p>Malaysia · GPA on a 4-point scale</p></div>
+      <div class="card"><h3><a href="universities/northbridge/">Northbridge Demo University</a></h3><p>United Kingdom · percentage and IELTS</p></div>
+      <div class="card"><h3><a href="universities/lakeside/">Lakeside Demo University</a></h3><p>United States · GPA and TOEFL</p></div>
+    </div>
+    <h2>How it works</h2>
+    <ul>
+      <li>Each university site publishes <code>admissions-profile.json</code> (OAAP 0.1), an <code>agent-manifest.json</code> and an admissions agent network that runs in the visitor's browser.</li>
+      <li>Eligibility is computed by each university's own code from its published rules, never by the language model.</li>
+      <li>The advisor calls each university's network by URL, after the student allows it, sending only scores.</li>
+    </ul>
+    <p>Concept preprint: <a href="https://doi.org/10.5281/zenodo.24955732">doi:10.5281/zenodo.24955732</a> · Schema: <a href="admissions-profile.schema.json">admissions-profile.schema.json</a> · Built on the <a href="https://github.com/cognizant-ai-labs/agentic-web">Worldwide Agentic Web</a> specification.</p>
+    <p>Dr. Manswr Alasmari, Department of Computer Science, Applied College, University of Bisha.</p>
+  </main>
+</body>
+</html>

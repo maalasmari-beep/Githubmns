@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "advisor"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

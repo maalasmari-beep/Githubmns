@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>University of Bisha (demo profile) — Admissions</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <p class="crumb"><a href="../../">OAAP demo network</a></p>
+    <h1 id="inst-name">University of Bisha (demo profile)</h1>
+    <p id="inst-name-ar" class="ar" lang="ar" dir="rtl"></p>
+    <p id="inst-meta" class="meta"></p>
+    <p id="demo-badge" class="badge" hidden>Demo data — illustrative values, not real admission requirements.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="programs-heading">
+      <h2 id="programs-heading">Programs</h2>
+      <div class="table-wrap">
+        <table id="programs-table">
+          <thead><tr><th>Program</th><th>Level</th><th>Field</th><th>Language</th><th>Entry requirements</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="dates-heading">
+      <h2 id="dates-heading">Application windows</h2>
+      <ul id="deadlines"></ul>
+    </section>
+
+    <section aria-labelledby="fees-heading">
+      <h2 id="fees-heading">Tuition and scholarships</h2>
+      <ul id="fees"></ul>
+      <ul id="scholarships"></ul>
+    </section>
+
+    <section aria-labelledby="check-heading">
+      <h2 id="check-heading">Check your eligibility</h2>
+      <p>Enter only scores. Nothing you type here leaves this page unless you use the assistant below.</p>
+      <form id="check-form">
+        <label>Applicant type
+          <select name="applicant_type"><option value="domestic">Domestic</option><option value="international">International</option></select>
+        </label>
+        <label>High school (%) <input name="high_school" type="number" min="0" max="100" step="0.01"></label>
+        <label>GAT / Qudrat <input name="gat" type="number" min="0" max="100" step="0.01"></label>
+        <label>SAAT / Tahsili <input name="saat" type="number" min="0" max="100" step="0.01"></label>
+        <label>IELTS <input name="IELTS" type="number" min="0" max="9" step="0.5"></label>
+        <label>TOEFL iBT <input name="TOEFL_iBT" type="number" min="0" max="120" step="1"></label>
+        <button type="submit">Check</button>
+      </form>
+      <div id="check-result" role="status"></div>
+    </section>
+
+    <p id="source" class="source"></p>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the admissions desk</h2>
+      <p>The assistant answers from this page's published admissions data and computes your weighted score with this institution's own formula.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Do not share your name, ID or contact details: only scores are needed.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Part of the OAAP open admissions demo. Profile format: Open Admissions Agent Profile 0.1 (<a href="https://doi.org/10.5281/zenodo.24955732">doi:10.5281/zenodo.24955732</a>). <a href="admissions-profile.json">View the raw profile</a>.</p>
+  </footer>
+</body>
+</html>
