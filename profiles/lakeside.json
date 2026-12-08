@@ -2,6 +2,7 @@
   "oaap_version": "0.1",
   "status": "demo",
   "institution": {
+    "id": "lakeside",
     "name": {
       "en": "Lakeside Demo University",
       "ar": "جامعة ليكسايد التجريبية"

@@ -110,6 +110,7 @@ class SiteMaker {
     await mkdir(dest, { recursive: true });
     await cp(path.join(ROOT, template), dest, { recursive: true });
     await rm(path.join(dest, "base.css"), { force: true });
+    await cp(path.join(ROOT, "shared", "claim-code.js"), path.join(dest, "js", "claim-code.js"));
     await cp(path.join(SKILL, "runtime"), path.join(dest, "runtime"), { recursive: true });
   }
 
@@ -169,7 +170,7 @@ class SiteMaker {
     await writeFile(path.join(dest, "agent-manifest.json"), JSON.stringify(SiteMaker.manifest({
       brand: "OAAP Admissions Advisor", network: "advisor", frontMan: "advisor",
       description: hocon.metadata.description, samples: hocon.metadata.sample_queries, color: color,
-      tools: ["get_student_profile", "save_student_profile", "suggest_fields", "convert_grade", "group_options", "list_universities"],
+      tools: ["get_student_profile", "save_student_profile", "suggest_fields", "convert_grade", "group_options", "create_offer_code", "list_offer_codes", "list_universities"],
       peers: [...new Set(unis.map(u => new URL(u.network_url).origin))],
       note: "Calls the university admissions networks in allowed_peers after the visitor agrees, with only an anonymous academic profile.",
     }), null, 2) + "\n");

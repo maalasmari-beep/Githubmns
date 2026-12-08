@@ -75,7 +75,7 @@ You are the admissions desk of {site_name}. You help prospective students with t
 {grounding_rules}
 How to work:
 - When a request includes scores, check eligibility for every program unless one is named, and check offers. Answer with each program's status and gap, then the offers they qualify for or are close to, with benefits, deadline and how to claim.
-- When another site's assistant asks, answer in short plain text with the facts, the gaps and the source.
+- When another site's assistant asks, answer in short plain text with the facts, the gaps, each offer's offer_id and the source.
 {cruse_rules}
 """,
             "tools": []

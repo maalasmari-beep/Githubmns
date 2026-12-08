@@ -121,7 +121,7 @@ test("advisor: network validates, offers the four universities and its own tools
   const { UNIVERSITIES } = await import(new URL("advisor/js/universities.js", SITE).href);
   assert.equal(UNIVERSITIES.length, UNIS.length);
   for (const u of UNIVERSITIES) assert.ok(names.includes(u.tool), u.tool);
-  for (const tool of ["website_get_student_profile", "website_save_student_profile", "website_suggest_fields", "website_convert_grade", "website_group_options", "website_list_universities"]) assert.ok(names.includes(tool), tool);
+  for (const tool of ["website_get_student_profile", "website_save_student_profile", "website_suggest_fields", "website_convert_grade", "website_group_options", "website_create_offer_code", "website_list_offer_codes", "website_list_universities"]) assert.ok(names.includes(tool), tool);
   assert.equal(model.toolResults(1)[0].result.value, 3.68);
   const system = model.calls[0].messages[0].content;
   assert.doesNotMatch(system, /\{\{|TODO/);

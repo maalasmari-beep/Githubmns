@@ -1,6 +1,6 @@
 // The advisor page: the anonymous profile form, the grade converter and the list of
 // connected universities. It works without the assistant.
-import { StudentProfile, GradeConverter } from "./js/advisor.js";
+import { StudentProfile, GradeConverter, ClaimWallet } from "./js/advisor.js";
 import { UNIVERSITIES } from "./js/universities.js";
 
 /**
@@ -17,6 +17,40 @@ class AdvisorPage {
     const receipt = StudentProfile.save(update);
     if (receipt.ok && typeof document !== "undefined") AdvisorPage.fillForm(receipt.profile);
     return receipt;
+  }
+
+  /**
+   * Make an offer code and show it in the page's list.
+   *
+   * :param args: {institution_id, offer_id, offer}.
+   * :return: A promise of the receipt.
+   */
+  async createCode(args) {
+    const u = UNIVERSITIES.find(x => x.id === args.institution_id);
+    const receipt = await ClaimWallet.create({ ...args, university: u ? u.name_en : args.institution_id });
+    if (typeof document !== "undefined") AdvisorPage.renderCodes();
+    return receipt;
+  }
+
+  /**
+   * Show the student's offer codes.
+   */
+  static renderCodes() {
+    const list = document.querySelector("#codes");
+    if (!list) return;
+    const codes = ClaimWallet.list();
+    list.replaceChildren(...codes.map(c => {
+      const item = document.createElement("li");
+      const code = document.createElement("code");
+      code.textContent = c.code;
+      item.append(code, document.createTextNode(` — ${c.offer} · ${c.university}`));
+      return item;
+    }));
+    if (!codes.length) {
+      const empty = document.createElement("li");
+      empty.textContent = "No codes yet. Ask your advisor for an offer's code. · لا توجد رموز بعد.";
+      list.append(empty);
+    }
   }
 
   /**
@@ -102,6 +136,11 @@ class AdvisorPage {
       countries.append(label);
     }
     AdvisorPage.fillForm(StudentProfile.load());
+    AdvisorPage.renderCodes();
+    document.querySelector("#codes-reset").addEventListener("click", () => {
+      ClaimWallet.reset();
+      AdvisorPage.renderCodes();
+    });
     document.querySelector("#profile-form").addEventListener("submit", event => {
       event.preventDefault();
       StudentProfile.clear();

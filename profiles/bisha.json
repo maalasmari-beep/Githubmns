@@ -2,6 +2,7 @@
   "oaap_version": "0.1",
   "status": "demo",
   "institution": {
+    "id": "bisha",
     "name": {
       "en": "University of Bisha (demo profile)",
       "ar": "جامعة بيشة (ملف تجريبي)"

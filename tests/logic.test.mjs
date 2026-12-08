@@ -3,8 +3,9 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { ClaimCode } from "../shared/claim-code.js";
 import { Admissions } from "../university-template/js/admissions.js";
-import { FieldSuggester, GradeConverter, Planner, StudentProfile } from "../advisor-template/js/advisor.js";
+import { ClaimWallet, FieldSuggester, GradeConverter, Planner, StudentProfile } from "../advisor-template/js/advisor.js";
 
 const load = async id => new Admissions(JSON.parse(await readFile(new URL(`../profiles/${id}.json`, import.meta.url), "utf8")));
 const student = { applicant_type: "domestic", grades: { high_school: 92, gat: 78, saat: 81 }, language_tests: { IELTS: 6 } };
@@ -119,4 +120,49 @@ test("field suggestions understand Arabic and English and avoid false matches", 
   assert.equal(FieldSuggester.suggest(["I love coding games"]).suggestions[0].field, "06 ICT");
   assert.equal(FieldSuggester.suggest(["drawing and multimedia"]).suggestions[0].field, "02 Arts and humanities");
   assert.equal(FieldSuggester.suggest(["I want to start something smart"]).suggestions.length, 0);
+});
+
+test("claim codes: same student and offer give the same code; other offers and students differ", async () => {
+  const a = new Uint8Array(16).fill(7);
+  const b = new Uint8Array(16).fill(9);
+  const one = await ClaimCode.make(a, "bisha", "intl-merit");
+  assert.equal(await ClaimCode.make(a, "bisha", "intl-merit"), one);
+  assert.notEqual(await ClaimCode.make(a, "lakeside", "intl-merit"), one);
+  assert.notEqual(await ClaimCode.make(b, "bisha", "intl-merit"), one);
+  assert.match(one, /^OAAP\.BISHA\.INTL-MERIT\.[0-9A-Z]{4}-[0-9A-Z]{4}\.[0-9A-Z]$/);
+});
+
+test("claim codes: the institution accepts its own code and refuses typos and other institutions' codes", async () => {
+  const secret = new Uint8Array(16).fill(3);
+  const bisha = await load("bisha");
+  const code = await ClaimCode.make(secret, "bisha", "intl-merit");
+  const ok = bisha.verifyClaimCode(code.toLowerCase(), "2026-12-09");
+  assert.equal(ok.ok, true);
+  assert.equal(ok.expired, false);
+  const chars = code.split("");
+  const i = code.lastIndexOf("-") + 1;
+  chars[i] = chars[i] === "A" ? "B" : "A";
+  assert.equal(bisha.verifyClaimCode(chars.join("")).ok, false);
+  const other = await ClaimCode.make(secret, "lakeside", "intl-merit");
+  assert.match(bisha.verifyClaimCode(other).reason, /not this institution/);
+  assert.match(bisha.verifyClaimCode(await ClaimCode.make(secret, "bisha", "nope")).reason, /No offer/);
+});
+
+test("claim wallet keeps one entry per code and revokes all on reset", async () => {
+  ClaimWallet.reset();
+  const first = await ClaimWallet.create({ institution_id: "cyberjaya", offer_id: "early-cs", offer: "Early offer" });
+  const again = await ClaimWallet.create({ institution_id: "cyberjaya", offer_id: "early-cs", offer: "Early offer" });
+  assert.equal(first.code, again.code);
+  assert.equal(ClaimWallet.list().length, 1);
+  ClaimWallet.reset();
+  const after = await ClaimWallet.create({ institution_id: "cyberjaya", offer_id: "early-cs" });
+  assert.notEqual(after.code, first.code);
+  ClaimWallet.reset();
+});
+
+test("template copies of claim-code.js match the shared module", async () => {
+  const shared = await readFile(new URL("../shared/claim-code.js", import.meta.url), "utf8");
+  for (const t of ["university-template", "advisor-template"]) {
+    assert.equal(await readFile(new URL(`../${t}/js/claim-code.js`, import.meta.url), "utf8"), shared, t);
+  }
 });

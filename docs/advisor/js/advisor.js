@@ -1,6 +1,7 @@
 // The student advisor's own logic: the anonymous profile kept in this browser, linear
 // grade conversion and grouping of university answers. Pure functions plus one small
 // storage wrapper, so the page, the assistant's actions and the tests share it.
+import { ClaimCode } from "./claim-code.js";
 
 /**
  * The anonymous academic profile, stored only in this browser.
@@ -72,6 +73,108 @@ export class StudentProfile {
       if (globalThis.localStorage) globalThis.localStorage.removeItem(StudentProfile.KEY);
     } catch (error) {
       // Nothing to remove.
+    }
+    return { ok: true };
+  }
+}
+
+/**
+ * The student's offer claim codes, made from a random secret kept in this browser.
+ */
+export class ClaimWallet {
+  /**
+   * The localStorage keys.
+   */
+  static SECRET_KEY = "oaap-advisor-secret-v1";
+  static CODES_KEY = "oaap-advisor-codes-v1";
+
+  /**
+   * In-memory fallback when browser storage is unavailable.
+   */
+  static memory = { secret: null, codes: [] };
+
+  /**
+   * Read a stored value.
+   *
+   * :param key: The key.
+   * :return: The parsed value or null.
+   */
+  static read(key) {
+    try {
+      const raw = globalThis.localStorage && globalThis.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  /**
+   * Store a value; the memory copy keeps it for this tab if storage fails.
+   *
+   * :param key: The key.
+   * :param value: The value.
+   */
+  static write(key, value) {
+    try {
+      if (globalThis.localStorage) globalThis.localStorage.setItem(key, JSON.stringify(value));
+    } catch (error) {
+      // Memory copy only.
+    }
+  }
+
+  /**
+   * The student's secret, made on first use.
+   *
+   * :return: 16 random bytes.
+   */
+  static secret() {
+    const stored = ClaimWallet.read(ClaimWallet.SECRET_KEY) || ClaimWallet.memory.secret;
+    if (stored) return Uint8Array.from(stored);
+    const fresh = Array.from(globalThis.crypto.getRandomValues(new Uint8Array(16)));
+    ClaimWallet.memory.secret = fresh;
+    ClaimWallet.write(ClaimWallet.SECRET_KEY, fresh);
+    return Uint8Array.from(fresh);
+  }
+
+  /**
+   * Codes made so far.
+   *
+   * :return: [{code, institution_id, university, offer_id, offer, created}].
+   */
+  static list() {
+    return ClaimWallet.read(ClaimWallet.CODES_KEY) || ClaimWallet.memory.codes.slice();
+  }
+
+  /**
+   * Make, or find again, the code for one offer.
+   *
+   * :param entry: {institution_id, university, offer_id, offer}.
+   * :return: A promise of {ok, code, ...}.
+   */
+  static async create(entry) {
+    const code = await ClaimCode.make(ClaimWallet.secret(), entry.institution_id, entry.offer_id);
+    const codes = ClaimWallet.list().filter(c => c.code !== code);
+    const record = { code: code, institution_id: entry.institution_id, university: entry.university || entry.institution_id, offer_id: entry.offer_id, offer: entry.offer || entry.offer_id, created: new Date().toISOString().slice(0, 10) };
+    codes.push(record);
+    ClaimWallet.memory.codes = codes.slice();
+    ClaimWallet.write(ClaimWallet.CODES_KEY, codes);
+    return { ok: true, ...record, how_to_use: "Write this code in the application to that university. It does not reveal your name, and no other university can link it to you." };
+  }
+
+  /**
+   * Revoke every code: new secret, empty list.
+   *
+   * :return: {ok: true}.
+   */
+  static reset() {
+    ClaimWallet.memory = { secret: null, codes: [] };
+    try {
+      if (globalThis.localStorage) {
+        globalThis.localStorage.removeItem(ClaimWallet.SECRET_KEY);
+        globalThis.localStorage.removeItem(ClaimWallet.CODES_KEY);
+      }
+    } catch (error) {
+      // Nothing stored.
     }
     return { ok: true };
   }

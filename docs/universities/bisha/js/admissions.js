@@ -2,6 +2,7 @@
 // Pure logic: no DOM, no network. The page, the page's site actions and the bridge
 // (which other agent sites call) all use this one module, so every answer comes from
 // the same code.
+import { ClaimCode } from "./claim-code.js";
 
 /**
  * Reads an OAAP 0.1 admissions profile and answers questions about it.
@@ -328,6 +329,33 @@ export class Admissions {
       needs_information: needs.map(o => ({ offer_id: o.offer_id, offer: o.offer, checks: o.checks })),
       privacy: "Computed in the visitor's browser from the scores sent; this institution learns nothing until the student applies.",
       ...this.source(),
+    };
+  }
+
+  /**
+   * Check an offer claim code a student wrote in an application.
+   *
+   * :param code: The code as typed.
+   * :param today: ISO date, to flag expired offers.
+   * :return: The offer the code claims, or {ok: false, reason}.
+   */
+  verifyClaimCode(code, today = new Date().toISOString().slice(0, 10)) {
+    const parsed = ClaimCode.parse(code);
+    if (!parsed.ok) return parsed;
+    const mine = ClaimCode.part(this.profile.institution.id || "");
+    if (!mine || parsed.institution !== mine) {
+      return { ok: false, reason: `This code is for ${parsed.institution}, not this institution.` };
+    }
+    const offer = (this.profile.offers || []).find(o => ClaimCode.part(o.id) === parsed.offer);
+    if (!offer) return { ok: false, reason: `No offer ${parsed.offer} is published here.` };
+    return {
+      ok: true,
+      code: parsed.code,
+      offer: Admissions.localized(offer.name, "en"),
+      benefits: offer.benefits,
+      expired: Boolean(offer.valid_until && today > offer.valid_until),
+      valid_until: offer.valid_until ?? null,
+      next_step: "Genuine code for this offer. Confirm the applicant meets its conditions from official scores before granting it.",
     };
   }
 

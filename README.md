@@ -18,6 +18,8 @@ An entry for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpo
 
 Eligibility and weighted scores are computed by each university's own code from its published rules (`university-template/js/admissions.js`), never by the language model. The advisor groups the answers into safe, match and reach with deterministic code (`advisor-template/js/advisor.js`).
 
+**Offers and claim codes.** Universities publish offers (scholarships, early admission, honours programmes) with deterministic conditions; the student's agent pulls the ones they qualify for. For an offer the student wants, the advisor makes a private claim code, `OAAP.<INSTITUTION>.<OFFER>.<XXXX-XXXX>.<C>`, from an HMAC of a secret kept in the browser (`shared/claim-code.js`): the same for that student and offer, different for every other institution, revocable by resetting the secret, and checkable by the institution on its page. A code proves nothing about grades; official scores are checked at application.
+
 Built on the [Worldwide Agentic Web MVP specification](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md) and the browser runtime from its `agentify-website` skill (copied unchanged into each site's `runtime/`).
 
 ## Try it

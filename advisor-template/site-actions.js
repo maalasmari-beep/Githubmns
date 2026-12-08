@@ -1,7 +1,7 @@
 // Registers the advisor page's actions with the agent runtime. Only the names in
 // "actions.agentTools" become model tools, called website_<name>.
 import { App } from "./script.js";
-import { StudentProfile, GradeConverter, Planner, FieldSuggester } from "./js/advisor.js";
+import { StudentProfile, GradeConverter, Planner, FieldSuggester, ClaimWallet } from "./js/advisor.js";
 import { UNIVERSITIES } from "./js/universities.js";
 
 /**
@@ -126,6 +126,29 @@ class SiteActions {
         },
       },
       execute: args => Planner.group(args.options),
+    });
+    actions.register({
+      name: "create_offer_code",
+      description: "Make the student's private claim code for one offer that a university reported, to write in that application. Same student and offer always give the same code; no other university can link it. Call it only when the student asks for an offer or its code. The offer_id is the id in the university's reply.",
+      effect: "write",
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["institution_id", "offer_id"],
+        properties: {
+          institution_id: { type: "string", enum: UNIVERSITIES.map(u => u.id), description: "The university's id from list_universities." },
+          offer_id: { type: "string", minLength: 1, maxLength: 40 },
+          offer: { type: "string", maxLength: 120, description: "The offer's name, for the student's list." },
+        },
+      },
+      execute: args => App.page.createCode(args),
+    });
+    actions.register({
+      name: "list_offer_codes",
+      description: "Read the claim codes this student has made, with university and offer.",
+      effect: "read",
+      inputSchema: { type: "object", additionalProperties: false, properties: {} },
+      execute: () => ({ ok: true, codes: ClaimWallet.list() }),
     });
     actions.register({
       name: "list_universities",

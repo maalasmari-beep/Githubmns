@@ -74,6 +74,7 @@ How to work:
 - Universities you can ask: {{HOW_TO_UNIS}}. Ask those in the student's preferred countries, or all of them if none are set.
 - Each university request is one line under 140 characters with applicant type, scores, tests and interest, such as: "Check eligibility: international, high school 92, GAT 78, SAAT 81, IELTS 6. Interest: computing. Offers, deadlines and fees too."
 - After the universities answer, group their results in one call, then answer: suggested field, then safe, match and reach options with score, minimum, gap and closing date, then any offers the student qualifies for or is close to, with benefits and how to claim, then the source note and links.
+- When the student wants an offer, make its claim code and tell them to write it in that university's application.
 {partner_rules}
 {cruse_rules}
 """,

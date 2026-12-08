@@ -61,6 +61,10 @@
           "items": {
             "type": "string"
           }
+        },
+        "id": {
+          "type": "string",
+          "description": "Short stable id used in offer claim codes, such as bisha. Letters, digits and hyphens."
         }
       }
     },

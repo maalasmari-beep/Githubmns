@@ -135,6 +135,13 @@ class AdmissionsPage {
   static start() {
     AdmissionsPage.render();
     document.querySelector("#check-form").addEventListener("submit", AdmissionsPage.onCheck);
+    document.querySelector("#verify-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const r = App.page.verifyClaimCode(new FormData(event.target).get("code"));
+      document.querySelector("#verify-result").textContent = r.ok
+        ? `Valid: ${r.offer} → ${r.benefits.join("; ")}${r.expired ? " (offer has expired)" : ""}. ${r.next_step}`
+        : `Not valid: ${r.reason}`;
+    });
   }
 }
 

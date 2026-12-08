@@ -80,6 +80,8 @@
       "suggest_fields",
       "convert_grade",
       "group_options",
+      "create_offer_code",
+      "list_offer_codes",
       "list_universities"
     ]
   }
