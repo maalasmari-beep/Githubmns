@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { Admissions } from "../university-template/js/admissions.js";
-import { GradeConverter, Planner, StudentProfile } from "../advisor-template/js/advisor.js";
+import { FieldSuggester, GradeConverter, Planner, StudentProfile } from "../advisor-template/js/advisor.js";
 
 const load = async id => new Admissions(JSON.parse(await readFile(new URL(`../profiles/${id}.json`, import.meta.url), "utf8")));
 const student = { applicant_type: "domestic", grades: { high_school: 92, gat: 78, saat: 81 }, language_tests: { IELTS: 6 } };
@@ -91,4 +91,32 @@ test("student profile keeps only academic fields", () => {
   assert.equal(StudentProfile.save({ grades: { high_school: 92 } }).ok, true);
   assert.equal(StudentProfile.save({ grades: { gat: 78 } }).profile.grades.high_school, 92);
   StudentProfile.clear();
+});
+
+test("offers: a strong international applicant qualifies, a domestic one does not see international-only offers", async () => {
+  const strong = { applicant_type: "international", grades: { high_school: 97 }, language_tests: { IELTS: 7 } };
+  const bisha = (await load("bisha")).getOffers(strong, "2026-12-09");
+  assert.deepEqual(bisha.qualifies.map(o => o.offer_id), ["intl-merit"]);
+  assert.equal(bisha.qualifies[0].gap, 7);
+  const domestic = (await load("bisha")).getOffers({ ...strong, applicant_type: "domestic" }, "2026-12-09");
+  assert.equal(domestic.qualifies.length, 0);
+});
+
+test("offers: honours programme needs every condition, close misses are within reach", async () => {
+  const north = await load("northbridge");
+  const r = north.getOffers({ applicant_type: "international", grades: { high_school: 92 }, language_tests: { IELTS: 7 } }, "2026-12-09");
+  assert.deepEqual(r.qualifies.map(o => o.offer_id), ["global-futures"]);
+  assert.deepEqual(r.within_reach.map(o => [o.offer_id, o.gap]), [["ai-scholars", -3]]);
+});
+
+test("offers: expired offers are left out", async () => {
+  const r = (await load("lakeside")).getOffers({ applicant_type: "international", grades: { gpa: { value: 3.9, scale_max: 4 } }, language_tests: { TOEFL_iBT: 105 } }, "2027-02-01");
+  assert.equal(r.qualifies.length + r.within_reach.length, 0);
+});
+
+test("field suggestions understand Arabic and English and avoid false matches", () => {
+  assert.equal(FieldSuggester.suggest(["أحب البرمجة والذكاء الاصطناعي"]).suggestions[0].field, "06 ICT");
+  assert.equal(FieldSuggester.suggest(["I love coding games"]).suggestions[0].field, "06 ICT");
+  assert.equal(FieldSuggester.suggest(["drawing and multimedia"]).suggestions[0].field, "02 Arts and humanities");
+  assert.equal(FieldSuggester.suggest(["I want to start something smart"]).suggestions.length, 0);
 });

@@ -5,7 +5,7 @@
       "name": "admissions",
       "front_man": "admissions_desk",
       "hocon": "./admissions.network.json",
-      "description": "Answers questions about Lakeside Demo University programs, entry requirements, deadlines and fees, and checks an applicant's scores with the institution's own formula.",
+      "description": "Answers questions about Lakeside Demo University programs, entry requirements, deadlines and fees, and checks an applicant's scores and offers with the institution's own rules.",
       "tags": [
         "agentified-website",
         "oaap",
@@ -15,6 +15,7 @@
         "Which bachelor programs do you offer in computing?",
         "My high school is 92%, GAT 78 and SAAT 81. Which programs am I eligible for?",
         "When does the application window close for international applicants, and what is the tuition?",
+        "Do you have scholarships or early offers for a high school average of 97%?",
         "Can you submit my application for me?"
       ]
     }
@@ -28,7 +29,7 @@
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Local agent and page actions only. Shares its three admissions reads with every site."
+    "note": "Local agent and page actions only. Shares its four admissions reads with every site."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
@@ -73,6 +74,7 @@
     "agentTools": [
       "list_programs",
       "check_eligibility",
+      "get_offers",
       "get_deadlines_and_fees"
     ]
   }

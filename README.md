@@ -12,7 +12,7 @@ An entry for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpo
 
 | Part | What it is |
 | --- | --- |
-| `docs/universities/<id>/` | An admissions site per university: a page rendered from `admissions-profile.json`, an eligibility form, and the `admissions` agent network with three reads (`list_programs`, `check_eligibility`, `get_deadlines_and_fees`) shared with every site through its bridge. |
+| `docs/universities/<id>/` | An admissions site per university: a page rendered from `admissions-profile.json`, an eligibility form, and the `admissions` agent network with four reads (`list_programs`, `check_eligibility`, `get_offers`, `get_deadlines_and_fees`) shared with every site through its bridge. |
 | `docs/advisor/` | The student's advisor: an Arabic–English page that keeps an anonymous profile in the browser, converts grades, and calls each university's network by URL after the student agrees. |
 | `admissions-profile.schema.json` | The OAAP 0.1 JSON Schema. |
 

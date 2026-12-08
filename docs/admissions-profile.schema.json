@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://example.org/oaap/0.1/admissions-profile.schema.json",
-  "title": "Open Admissions Agent Profile (OAAP) 0.1",
+  "title": "Open Admissions Agent Profile (OAAP) 0.1 + offers",
   "description": "Public, machine-readable admissions data that any university publishes next to its agent network, so student agents anywhere can discover and compare programs. Data-only; no personal data.",
   "type": "object",
   "required": [
@@ -394,6 +394,149 @@
         },
         "publisher": {
           "type": "string"
+        }
+      }
+    },
+    "offers": {
+      "type": "array",
+      "description": "Offers an applicant can see before applying: scholarships, early admission, honours programmes, fee discounts. Each is granted by deterministic conditions on the anonymous academic profile. Student agents pull them; institutions never receive a profile they were not sent.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "type",
+          "conditions",
+          "benefits"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "required": [
+              "en"
+            ]
+          },
+          "type": {
+            "enum": [
+              "scholarship",
+              "early_admission",
+              "honours_program",
+              "fee_discount",
+              "other"
+            ]
+          },
+          "programs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Program ids the offer applies to; empty or absent means every program."
+          },
+          "applicant_types": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "domestic",
+                "international"
+              ]
+            },
+            "description": "Absent means every applicant type."
+          },
+          "conditions": {
+            "type": "object",
+            "description": "Same fields as program requirements.",
+            "properties": {
+              "weighted_formula": {
+                "type": "string",
+                "description": "Refers to weighted_score_formulas[].id"
+              },
+              "min_weighted_score": {
+                "type": "number"
+              },
+              "min_grade": {
+                "type": "object",
+                "properties": {
+                  "system": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "scale_max": {
+                    "type": "number",
+                    "description": "Maximum of the grading scale, e.g. 4 for GPA/4. Defaults to 100 for percentage and 4 for gpa."
+                  }
+                },
+                "required": [
+                  "system",
+                  "value"
+                ]
+              },
+              "required_subjects": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "language_tests": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "test",
+                    "min_score"
+                  ],
+                  "properties": {
+                    "test": {
+                      "type": "string",
+                      "examples": [
+                        "IELTS",
+                        "TOEFL_iBT",
+                        "STEP"
+                      ]
+                    },
+                    "min_score": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "other": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "benefits": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "seats": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "valid_until": {
+            "type": "string",
+            "format": "date"
+          },
+          "how_to_claim": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
         }
       }
     }

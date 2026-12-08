@@ -74,8 +74,12 @@ class AdmissionsPage {
     deadlines.replaceChildren(...info.deadlines.map(d => AdmissionsPage.el("li", `${d.applicant_type}: ${d.opens} to ${d.closes} (${d.window})${d.note ? ` — ${d.note}` : ""}`)));
     const fees = document.querySelector("#fees");
     fees.replaceChildren(...info.fees.filter(f => f.tuition.length).map(f => AdmissionsPage.el("li", `${f.program}: ${f.tuition.map(t => `${t.applicant_type} ${t.amount.toLocaleString("en")} ${t.currency} per ${t.per}`).join("; ")}`)));
-    const sch = document.querySelector("#scholarships");
-    sch.replaceChildren(...info.scholarships.map(s => AdmissionsPage.el("li", `Scholarship — ${s.name}: ${s.eligibility}${s.coverage ? ` (${s.coverage})` : ""}`)));
+    const offers = document.querySelector("#offers");
+    offers.replaceChildren(...(p.offers || []).map(o => {
+      const item = AdmissionsPage.el("li", `${Admissions.localized(o.name, "en")} (${o.type.replace("_", " ")}): ${AdmissionsPage.requirementText({ requirements: o.conditions })}${o.applicant_types ? ` · ${o.applicant_types.join(", ")} applicants` : ""} → ${o.benefits.join("; ")}${o.valid_until ? ` · until ${o.valid_until}` : ""}${o.seats ? ` · ${o.seats} seats` : ""}`);
+      return item;
+    }));
+    if (!offers.children.length) offers.append(AdmissionsPage.el("li", "No offers published."));
 
     const src = a.source();
     const source = document.querySelector("#source");
@@ -120,6 +124,9 @@ class AdmissionsPage {
       list.append(AdmissionsPage.el("li", `${r.program}: ${label}${gap}. ${r.checks.join(" ")}`));
     }
     document.querySelector("#check-result").replaceChildren(list);
+    const found = App.page.getOffers(AdmissionsPage.applicantFrom(event.target));
+    const lines = [...found.qualifies.map(o => `You qualify: ${o.offer} → ${o.benefits.join("; ")}. ${o.how_to_claim || ""}`), ...found.within_reach.map(o => `Within reach (gap ${o.gap}): ${o.offer}`)];
+    document.querySelector("#offer-result").replaceChildren(...(lines.length ? lines : ["No offers for these scores."]).map(line => AdmissionsPage.el("p", line)));
   }
 
   /**

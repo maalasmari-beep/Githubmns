@@ -86,7 +86,7 @@ for (const id of UNIS) {
       { text: "Here are your results." },
     ], "High school 92, GAT 78, SAAT 81, IELTS 6. Am I eligible?");
     const names = model.toolNames(0);
-    for (const tool of ["website_list_programs", "website_check_eligibility", "website_get_deadlines_and_fees"]) assert.ok(names.includes(tool), tool);
+    for (const tool of ["website_list_programs", "website_check_eligibility", "website_get_offers", "website_get_deadlines_and_fees"]) assert.ok(names.includes(tool), tool);
     const receipt = model.toolResults(1)[0];
     assert.equal(receipt.status, "succeeded");
     assert.equal(receipt.result.ok, true);
@@ -98,10 +98,10 @@ for (const id of UNIS) {
     assert.ok(prompt + tools <= CALL_BUDGET, `${prompt + tools} > ${CALL_BUDGET}`);
   });
 
-  test(`${id}: the bridge shares the three reads with every site`, async () => {
+  test(`${id}: the bridge shares the four reads with every site`, async () => {
     const h = await new SiteHarness(new URL(`universities/${id}/`, SITE), "admissions").load("bridge/bridge-actions.js");
     const entries = [...h.registry.entries.values()];
-    assert.deepEqual(entries.map(e => e.name).sort(), ["check_eligibility", "get_deadlines_and_fees", "list_programs"]);
+    assert.deepEqual(entries.map(e => e.name).sort(), ["check_eligibility", "get_deadlines_and_fees", "get_offers", "list_programs"]);
     for (const e of entries) {
       assert.equal(e.effect, "read");
       assert.equal(e.availability, "bridge");
@@ -121,7 +121,7 @@ test("advisor: network validates, offers the four universities and its own tools
   const { UNIVERSITIES } = await import(new URL("advisor/js/universities.js", SITE).href);
   assert.equal(UNIVERSITIES.length, UNIS.length);
   for (const u of UNIVERSITIES) assert.ok(names.includes(u.tool), u.tool);
-  for (const tool of ["website_get_student_profile", "website_save_student_profile", "website_convert_grade", "website_group_options", "website_list_universities"]) assert.ok(names.includes(tool), tool);
+  for (const tool of ["website_get_student_profile", "website_save_student_profile", "website_suggest_fields", "website_convert_grade", "website_group_options", "website_list_universities"]) assert.ok(names.includes(tool), tool);
   assert.equal(model.toolResults(1)[0].result.value, 3.68);
   const system = model.calls[0].messages[0].content;
   assert.doesNotMatch(system, /\{\{|TODO/);

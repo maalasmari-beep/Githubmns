@@ -132,13 +132,13 @@ class SiteMaker {
     }
     const hocon = parseHocon(await readFile(path.join(dest, "admissions.hocon"), "utf8"));
     await writeFile(path.join(dest, "styles.css"), await SiteMaker.styles(color));
-    await writeFile(path.join(dest, "site.js"), await SiteMaker.siteJs(`I can list ${name}'s programs, check your eligibility from your scores with its own formula, and give deadlines and fees. Share only scores, never your name or ID.`));
+    await writeFile(path.join(dest, "site.js"), await SiteMaker.siteJs(`I can list ${name}'s programs, check your eligibility and offers from your scores with its own rules, and give deadlines and fees. Share only scores, never your name or ID.`));
     await writeFile(path.join(dest, "links.json"), JSON.stringify({ version: 1, networks: { admissions: {} } }, null, 2) + "\n");
     await writeFile(path.join(dest, "agent-manifest.json"), JSON.stringify(SiteMaker.manifest({
       brand: `${name} Admissions Desk`, network: "admissions", frontMan: "admissions_desk",
       description: hocon.metadata.description, samples: hocon.metadata.sample_queries, color: color,
-      tools: ["list_programs", "check_eligibility", "get_deadlines_and_fees"], peers: [],
-      note: "Local agent and page actions only. Shares its three admissions reads with every site.",
+      tools: ["list_programs", "check_eligibility", "get_offers", "get_deadlines_and_fees"], peers: [],
+      note: "Local agent and page actions only. Shares its four admissions reads with every site.",
     }), null, 2) + "\n");
     const url = `${BASE}/universities/${id}/admissions`;
     return { id: id, name_en: name, name_ar: profile.institution.name.ar || name, country: profile.institution.country, page_url: `${BASE}/universities/${id}/`, network_url: url, tool: SiteMaker.toolName(url) };
@@ -169,7 +169,7 @@ class SiteMaker {
     await writeFile(path.join(dest, "agent-manifest.json"), JSON.stringify(SiteMaker.manifest({
       brand: "OAAP Admissions Advisor", network: "advisor", frontMan: "advisor",
       description: hocon.metadata.description, samples: hocon.metadata.sample_queries, color: color,
-      tools: ["get_student_profile", "save_student_profile", "convert_grade", "group_options", "list_universities"],
+      tools: ["get_student_profile", "save_student_profile", "suggest_fields", "convert_grade", "group_options", "list_universities"],
       peers: [...new Set(unis.map(u => new URL(u.network_url).origin))],
       note: "Calls the university admissions networks in allowed_peers after the visitor agrees, with only an anonymous academic profile.",
     }), null, 2) + "\n");

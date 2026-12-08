@@ -5,7 +5,7 @@ import { Admissions } from "../js/admissions.js";
 import { ActionDefs } from "../js/action-defs.js";
 
 /**
- * Shares the three admissions reads with partner sites.
+ * Shares the four admissions reads with partner sites.
  */
 class BridgeActions {
   /**

@@ -153,18 +153,73 @@
       ]
     }
   ],
-  "scholarships": [
-    {
-      "name": "ASEAN and Gulf merit award (demo)",
-      "eligibility": "International applicants with GPA 3.5 or above",
-      "coverage": "30% tuition"
-    }
-  ],
+  "scholarships": [],
   "source": {
     "urls": [
       "https://example.org/cyberjaya-demo"
     ],
     "last_verified": "2026-12-08",
     "publisher": "OAAP demo network - all values are placeholders"
-  }
+  },
+  "offers": [
+    {
+      "id": "gulf-merit",
+      "name": {
+        "en": "Gulf and ASEAN merit award (demo)",
+        "ar": "جائزة التميز للخليج وآسيان (تجريبي)"
+      },
+      "type": "scholarship",
+      "applicant_types": [
+        "international"
+      ],
+      "conditions": {
+        "min_grade": {
+          "system": "gpa",
+          "value": 3.5,
+          "scale_max": 4
+        }
+      },
+      "benefits": [
+        "30% tuition discount for the full programme"
+      ],
+      "valid_until": "2027-03-31",
+      "how_to_claim": "Quote the offer code GULF-MERIT in your application."
+    },
+    {
+      "id": "early-cs",
+      "name": {
+        "en": "Early conditional offer, Computer Science (demo)",
+        "ar": "قبول مبكر مشروط في علوم الحاسب (تجريبي)"
+      },
+      "type": "early_admission",
+      "programs": [
+        "bsc-cs"
+      ],
+      "conditions": {
+        "min_grade": {
+          "system": "gpa",
+          "value": 3.6,
+          "scale_max": 4
+        },
+        "language_tests": [
+          {
+            "test": "IELTS",
+            "min_score": 6
+          },
+          {
+            "test": "TOEFL_iBT",
+            "min_score": 60
+          }
+        ]
+      },
+      "benefits": [
+        "Conditional offer within 5 working days",
+        "Application fee waived",
+        "Guaranteed first-year housing"
+      ],
+      "seats": 40,
+      "valid_until": "2027-02-28",
+      "how_to_claim": "Apply before the date and tick 'early offer'."
+    }
+  ]
 }

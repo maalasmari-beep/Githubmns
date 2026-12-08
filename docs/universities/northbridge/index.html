@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
   <title>Northbridge Demo University — Admissions</title>
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="script.js"></script>
@@ -34,9 +35,14 @@
     </section>
 
     <section aria-labelledby="fees-heading">
-      <h2 id="fees-heading">Tuition and scholarships</h2>
+      <h2 id="fees-heading">Tuition</h2>
       <ul id="fees"></ul>
-      <ul id="scholarships"></ul>
+    </section>
+
+    <section aria-labelledby="offers-heading">
+      <h2 id="offers-heading">Offers before you apply</h2>
+      <p>Scholarships, early offers and honours programmes, each granted by the published conditions below. The eligibility check also tells you which ones your scores qualify for.</p>
+      <ul id="offers"></ul>
     </section>
 
     <section aria-labelledby="check-heading">
@@ -54,6 +60,7 @@
         <button type="submit">Check</button>
       </form>
       <div id="check-result" role="status"></div>
+      <div id="offer-result" role="status"></div>
     </section>
 
     <p id="source" class="source"></p>

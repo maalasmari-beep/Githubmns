@@ -84,6 +84,19 @@ export class ActionDefs {
         ...extra,
       },
       {
+        name: "get_offers",
+        description: "Find this institution's offers (scholarships, early admission, honours programmes, fee discounts) that an anonymous applicant qualifies for or is within 5 points of, with benefits, seats, deadline and how to claim. Call it whenever the visitor gives scores or asks about scholarships or offers.",
+        effect: "read",
+        inputSchema: {
+          type: "object",
+          additionalProperties: false,
+          required: ["applicant"],
+          properties: { applicant: ActionDefs.APPLICANT },
+        },
+        execute: args => admissions.getOffers(args.applicant),
+        ...extra,
+      },
+      {
         name: "get_deadlines_and_fees",
         description: "Read application windows (with open, closed or not yet open today), tuition per program and scholarships, with source. Call it before answering about dates, costs or funding.",
         effect: "read",

@@ -16,6 +16,7 @@
         "ثانويتي 88٪ وقدراتي 75 وتحصيلي 80، وأحب البرمجة. ما الجامعات المناسبة لي؟",
         "Convert 92 out of 100 to a 4-point GPA.",
         "Which universities can you ask, and in which countries?",
+        "I scored 97% in high school and 94 in GAT. Do any universities have scholarships or early offers for me?",
         "Can you submit my application to all of them?"
       ]
     }
@@ -76,6 +77,7 @@
     "agentTools": [
       "get_student_profile",
       "save_student_profile",
+      "suggest_fields",
       "convert_grade",
       "group_options",
       "list_universities"

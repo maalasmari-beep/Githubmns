@@ -139,18 +139,66 @@
       ]
     }
   ],
-  "scholarships": [
-    {
-      "name": "Global Futures scholarship (demo)",
-      "eligibility": "International applicants holding an offer",
-      "coverage": "GBP 3,000 off first-year tuition"
-    }
-  ],
+  "scholarships": [],
   "source": {
     "urls": [
       "https://example.org/northbridge-demo"
     ],
     "last_verified": "2026-12-08",
     "publisher": "OAAP demo network - all values are placeholders"
-  }
+  },
+  "offers": [
+    {
+      "id": "global-futures",
+      "name": {
+        "en": "Global Futures scholarship (demo)"
+      },
+      "type": "fee_discount",
+      "applicant_types": [
+        "international"
+      ],
+      "conditions": {
+        "min_grade": {
+          "system": "percentage",
+          "value": 85
+        }
+      },
+      "benefits": [
+        "GBP 3,000 off first-year tuition"
+      ],
+      "valid_until": "2027-01-29",
+      "how_to_claim": "Automatic for eligible international applicants who accept an offer."
+    },
+    {
+      "id": "ai-scholars",
+      "name": {
+        "en": "AI Scholars programme (demo)"
+      },
+      "type": "honours_program",
+      "programs": [
+        "bsc-ai",
+        "bsc-cs"
+      ],
+      "conditions": {
+        "min_grade": {
+          "system": "percentage",
+          "value": 95
+        },
+        "language_tests": [
+          {
+            "test": "IELTS",
+            "min_score": 7.0
+          }
+        ]
+      },
+      "benefits": [
+        "Research placement from year 1",
+        "Personal faculty mentor",
+        "GBP 5,000 per year"
+      ],
+      "seats": 10,
+      "valid_until": "2027-01-29",
+      "how_to_claim": "Invitation to interview after application."
+    }
+  ]
 }

@@ -17,7 +17,7 @@ export class AssistantMount {
   /**
    * The first chat message once the visitor has a key: what the assistant can do here.
    */
-  static GREETING = "I can list Lakeside Demo University's programs, check your eligibility from your scores with its own formula, and give deadlines and fees. Share only scores, never your name or ID.";
+  static GREETING = "I can list Lakeside Demo University's programs, check your eligibility and offers from your scores with its own rules, and give deadlines and fees. Share only scores, never your name or ID.";
 
   /**
    * The confirmation dialog's words for each irreversible action. Name each button after

@@ -163,18 +163,40 @@
       ]
     }
   ],
-  "scholarships": [
-    {
-      "name": "International merit scholarship (demo)",
-      "eligibility": "International applicants above the program minimum",
-      "coverage": "Tuition and housing"
-    }
-  ],
+  "scholarships": [],
   "source": {
     "urls": [
       "https://www.ub.edu.sa"
     ],
     "last_verified": "2026-12-08",
     "publisher": "OAAP demo network - all values are placeholders"
-  }
+  },
+  "offers": [
+    {
+      "id": "intl-merit",
+      "name": {
+        "en": "International merit scholarship (demo)",
+        "ar": "منحة التميز للطلاب الدوليين (تجريبي)"
+      },
+      "type": "scholarship",
+      "applicant_types": [
+        "international"
+      ],
+      "conditions": {
+        "min_grade": {
+          "system": "percentage",
+          "value": 90
+        }
+      },
+      "benefits": [
+        "Full tuition",
+        "University housing",
+        "Monthly stipend"
+      ],
+      "seats": 20,
+      "valid_until": "2027-04-30",
+      "how_to_claim": "Apply through the Study in Saudi platform and mention this scholarship.",
+      "url": "https://studyinsaudi.moe.gov.sa"
+    }
+  ]
 }

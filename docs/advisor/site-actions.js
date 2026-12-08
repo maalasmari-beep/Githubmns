@@ -1,7 +1,7 @@
 // Registers the advisor page's actions with the agent runtime. Only the names in
 // "actions.agentTools" become model tools, called website_<name>.
 import { App } from "./script.js";
-import { StudentProfile, GradeConverter, Planner } from "./js/advisor.js";
+import { StudentProfile, GradeConverter, Planner, FieldSuggester } from "./js/advisor.js";
 import { UNIVERSITIES } from "./js/universities.js";
 
 /**
@@ -83,6 +83,18 @@ class SiteActions {
         },
       },
       execute: args => GradeConverter.convert(args.value, args.from_scale_max, args.to_scale_max),
+    });
+    actions.register({
+      name: "suggest_fields",
+      description: "Suggest up to three fields of study, with example majors and search keywords, from the student's interests in their own words (Arabic or English). Call it after the student answers what they enjoy, before asking universities.",
+      effect: "read",
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["interests"],
+        properties: { interests: { type: "array", minItems: 1, maxItems: 6, items: { type: "string", maxLength: 120 }, description: "The student's own phrases, unchanged." } },
+      },
+      execute: args => FieldSuggester.suggest(args.interests),
     });
     actions.register({
       name: "group_options",

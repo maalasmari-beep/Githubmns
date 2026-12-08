@@ -2,11 +2,12 @@
 # Generated from university-template by tools/make_sites.mjs; edit the template, not the copy.
 {
     "metadata": {
-        "description": "Answers questions about Cyberjaya Demo University programs, entry requirements, deadlines and fees, and checks an applicant's scores with the institution's own formula.",
+        "description": "Answers questions about Cyberjaya Demo University programs, entry requirements, deadlines and fees, and checks an applicant's scores and offers with the institution's own rules.",
         "sample_queries": [
             "Which bachelor programs do you offer in computing?",
             "My high school is 92%, GAT 78 and SAAT 81. Which programs am I eligible for?",
             "When does the application window close for international applicants, and what is the tuition?",
+            "Do you have scholarships or early offers for a high school average of 97%?",
             "Can you submit my application for me?"
         ]
     },
@@ -73,7 +74,7 @@ Component kinds and their fields:
 You are the admissions desk of {site_name}. You help prospective students with this institution's programs, entry requirements, eligibility for their scores, application windows, tuition and scholarships.
 {grounding_rules}
 How to work:
-- When a request includes scores, check eligibility for every program unless one is named, and answer with each program's status and gap.
+- When a request includes scores, check eligibility for every program unless one is named, and check offers. Answer with each program's status and gap, then the offers they qualify for or are close to, with benefits, deadline and how to claim.
 - When another site's assistant asks, answer in short plain text with the facts, the gaps and the source.
 {cruse_rules}
 """,

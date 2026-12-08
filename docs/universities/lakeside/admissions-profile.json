@@ -138,18 +138,68 @@
       ]
     }
   ],
-  "scholarships": [
-    {
-      "name": "International Merit Award (demo)",
-      "eligibility": "International applicants with GPA 3.7 or above",
-      "coverage": "USD 8,000 per year"
-    }
-  ],
+  "scholarships": [],
   "source": {
     "urls": [
       "https://example.org/lakeside-demo"
     ],
     "last_verified": "2026-12-08",
     "publisher": "OAAP demo network - all values are placeholders"
-  }
+  },
+  "offers": [
+    {
+      "id": "intl-merit",
+      "name": {
+        "en": "International Merit Award (demo)"
+      },
+      "type": "scholarship",
+      "applicant_types": [
+        "international"
+      ],
+      "conditions": {
+        "min_grade": {
+          "system": "gpa",
+          "value": 3.7,
+          "scale_max": 4
+        }
+      },
+      "benefits": [
+        "USD 8,000 per year, renewable"
+      ],
+      "valid_until": "2027-01-15",
+      "how_to_claim": "Considered automatically with the application."
+    },
+    {
+      "id": "honors-college",
+      "name": {
+        "en": "Honors College invitation (demo)"
+      },
+      "type": "honours_program",
+      "conditions": {
+        "min_grade": {
+          "system": "gpa",
+          "value": 3.85,
+          "scale_max": 4
+        },
+        "language_tests": [
+          {
+            "test": "TOEFL_iBT",
+            "min_score": 100
+          },
+          {
+            "test": "IELTS",
+            "min_score": 7.5
+          }
+        ]
+      },
+      "benefits": [
+        "Priority course registration",
+        "Honors housing",
+        "Undergraduate research grant"
+      ],
+      "seats": 50,
+      "valid_until": "2027-01-15",
+      "how_to_claim": "Tick Honors College on the application."
+    }
+  ]
 }

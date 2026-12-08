@@ -283,6 +283,55 @@ export class Admissions {
   }
 
   /**
+   * Offers this applicant qualifies for, or is close to, before applying.
+   * Each offer's conditions are checked with the same code as program requirements.
+   *
+   * :param applicant: The anonymous applicant profile.
+   * :param today: ISO date; offers past valid_until are left out.
+   * :return: Qualifying offers, offers within reach, and provenance.
+   */
+  getOffers(applicant = {}, today = new Date().toISOString().slice(0, 10)) {
+    const qualifies = [];
+    const close = [];
+    const needs = [];
+    for (const offer of this.profile.offers || []) {
+      if (offer.valid_until && today > offer.valid_until) continue;
+      if (offer.applicant_types && applicant.applicant_type && !offer.applicant_types.includes(applicant.applicant_type)) continue;
+      const check = this.checkProgram(applicant, { id: offer.id, name: offer.name, requirements: offer.conditions || {} });
+      const summary = {
+        offer_id: offer.id,
+        offer: Admissions.localized(offer.name, "en"),
+        offer_ar: Admissions.localized(offer.name, "ar"),
+        type: offer.type,
+        programs: offer.programs && offer.programs.length
+          ? offer.programs.map(id => Admissions.localized((this.program(id) || {}).name, "en") || id)
+          : ["All programs"],
+        benefits: offer.benefits,
+        seats: offer.seats ?? null,
+        valid_until: offer.valid_until ?? null,
+        how_to_claim: offer.how_to_claim ?? null,
+        url: offer.url ?? null,
+        score: check.score,
+        minimum: check.minimum,
+        gap: check.gap,
+        checks: check.checks,
+      };
+      if (check.status === "eligible") qualifies.push(summary);
+      else if (check.status === "missing_information") needs.push(summary);
+      else if (check.gap !== null && check.gap >= -Admissions.NARROW_MARGIN) close.push(summary);
+    }
+    return {
+      ok: true,
+      institution: Admissions.localized(this.profile.institution.name, "en"),
+      qualifies: qualifies,
+      within_reach: close,
+      needs_information: needs.map(o => ({ offer_id: o.offer_id, offer: o.offer, checks: o.checks })),
+      privacy: "Computed in the visitor's browser from the scores sent; this institution learns nothing until the student applies.",
+      ...this.source(),
+    };
+  }
+
+  /**
    * Application windows, fees and scholarships.
    *
    * :param applicantType: "domestic" or "international"; both when omitted.

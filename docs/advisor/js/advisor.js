@@ -103,6 +103,69 @@ export class GradeConverter {
 }
 
 /**
+ * Maps a student's interests, in Arabic or English, to fields of study.
+ */
+export class FieldSuggester {
+  /**
+   * ISCED-F 2013 broad fields with bilingual cue words, example majors and the search
+   * keywords universities' list_programs understands.
+   */
+  static FIELDS = [
+    { field: "06 ICT", name_en: "Information and communication technologies", name_ar: "تقنية المعلومات والاتصالات",
+      cues: ["comput", "program", "coding", "code", "software", "app", "game", "ai", "artificial", "robot", "cyber", "network", "data", "حاسب", "حاسوب", "برمج", "تطبيق", "ألعاب", "العاب", "ذكاء", "روبوت", "أمن سيبراني", "سيبران", "شبكات", "بيانات", "تقنية"],
+      majors: ["Computer Science", "Artificial Intelligence", "Cybersecurity", "Information Technology", "Data Science"], keywords: ["computer", "information", "artificial", "data"] },
+    { field: "07 Engineering", name_en: "Engineering, manufacturing and construction", name_ar: "الهندسة والتصنيع والبناء",
+      cues: ["engineer", "build", "machine", "electric", "mechanic", "design structures", "هندس", "آلات", "كهرب", "ميكانيك", "بناء", "تصميم"],
+      majors: ["Electrical Engineering", "Mechanical Engineering", "Civil Engineering"], keywords: ["engineering"] },
+    { field: "05 Natural sciences, mathematics and statistics", name_en: "Natural sciences, mathematics and statistics", name_ar: "العلوم الطبيعية والرياضيات والإحصاء",
+      cues: ["math", "statistic", "physics", "chemistry", "biology", "science", "رياضيات", "إحصاء", "احصاء", "فيزياء", "كيمياء", "أحياء", "احياء", "علوم"],
+      majors: ["Mathematics", "Statistics and Data Science", "Physics", "Chemistry"], keywords: ["data", "science", "mathematics"] },
+    { field: "09 Health and welfare", name_en: "Health and welfare", name_ar: "الصحة والرعاية",
+      cues: ["medic", "doctor", "nurs", "health", "pharma", "patient", "طب", "طبيب", "تمريض", "صحة", "صيدل", "مرضى"],
+      majors: ["Medicine", "Nursing", "Pharmacy", "Public Health"], keywords: ["health", "medicine", "nursing"] },
+    { field: "04 Business, administration and law", name_en: "Business, administration and law", name_ar: "الأعمال والإدارة والقانون",
+      cues: ["business", "manage", "market", "finance", "account", "trade", "law", "lead", "أعمال", "اعمال", "إدارة", "ادارة", "تسويق", "مالية", "محاسب", "تجارة", "قانون", "ريادة", "قيادة"],
+      majors: ["Business Administration", "Finance", "Marketing", "Law"], keywords: ["business", "management"] },
+    { field: "02 Arts and humanities", name_en: "Arts and humanities", name_ar: "الفنون والعلوم الإنسانية",
+      cues: ["art", "draw", "design", "multimedia", "film", "music", "language", "history", "write", "فن", "رسم", "تصميم", "وسائط", "أفلام", "لغة", "لغات", "تاريخ", "كتابة"],
+      majors: ["Creative Multimedia", "Graphic Design", "Languages and Translation"], keywords: ["multimedia", "design", "arts"] },
+    { field: "03 Social sciences, journalism and information", name_en: "Social sciences, journalism and information", name_ar: "العلوم الاجتماعية والإعلام",
+      cues: ["psych", "people", "society", "media", "journal", "econom", "نفس", "مجتمع", "اجتماع", "إعلام", "اعلام", "صحاف", "اقتصاد"],
+      majors: ["Psychology", "Economics", "Media and Communication"], keywords: ["psychology", "economics", "media"] },
+    { field: "01 Education", name_en: "Education", name_ar: "التربية والتعليم",
+      cues: ["teach", "education", "children", "تدريس", "تعليم", "معلم", "أطفال", "اطفال"],
+      majors: ["Education", "Early Childhood Education"], keywords: ["education"] },
+  ];
+
+  /**
+   * Suggest fields from interest phrases by cue words.
+   *
+   * :param interests: Phrases in Arabic or English.
+   * :return: Fields ranked by matches, each with the cue words that matched.
+   */
+  static suggest(interests = []) {
+    const text = interests.join(" ").toLowerCase();
+    // Latin cues match at the start of a word ("art" in "arts", not in "start");
+    // the two-letter "ai" must be a whole word; Arabic cues match anywhere.
+    const hit = cue => {
+      if (!/^[a-z ]+$/.test(cue)) return text.includes(cue);
+      return new RegExp(cue === "ai" ? "\\bai\\b" : `\\b${cue}`).test(text);
+    };
+    const ranked = FieldSuggester.FIELDS.map(f => {
+      const matched = f.cues.filter(hit);
+      return { field: f.field, name_en: f.name_en, name_ar: f.name_ar, example_majors: f.majors, search_keywords: f.keywords, matched_cues: matched, score: matched.length };
+    }).filter(f => f.score > 0).sort((a, b) => b.score - a.score).slice(0, 3);
+    return {
+      ok: true,
+      suggestions: ranked,
+      note: ranked.length
+        ? "A starting point from the student's own words, not a decision. Confirm with the student."
+        : "No field matched these words. Ask the student what they enjoy doing, in their own words.",
+    };
+  }
+}
+
+/**
  * Groups university answers into safe, match, reach and other.
  */
 export class Planner {
